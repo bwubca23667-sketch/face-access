@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Face Access</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-tab="access">
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="glass bar">
+  <h1><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="10.5" r="2.6"/><path d="M7.6 17c.9-2 2.5-3 4.4-3s3.5 1 4.4 3"/></svg>Face Access</h1>
+  <nav>
+    <button data-tab="access" class="active">Access</button>
+    <button data-tab="users">Users</button>
+    <button data-tab="log">Log</button>
+  </nav>
+  <span id="pill" class="pill">starting…</span>
+</header>
+
+<main>
+  <!-- ACCESS -->
+  <section id="tab-access" class="tab active">
+    <div id="stage" class="stage glass idle">
+      <video id="cam-access" autoplay playsinline muted></video>
+
+      <div class="reticle" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="scanline" aria-hidden="true"></div>
+
+      <div id="chip" class="chip">Starting camera…</div>
+
+      <div id="notice" class="notice" hidden>
+        <div id="notice-title" class="notice-title"></div>
+        <div id="notice-body" class="notice-body"></div>
+        <button id="notice-btn" hidden></button>
+      </div>
+
+      <div id="veil" class="veil" aria-live="polite">
+        <svg id="icon-ok" class="icon" viewBox="0 0 52 52" aria-hidden="true">
+          <circle class="pulse" cx="26" cy="26" r="23"/>
+          <circle class="disc" cx="26" cy="26" r="23"/>
+          <circle class="ring" cx="26" cy="26" r="23"/>
+          <path class="mark" d="M15 27 l8 8 l15 -17"/>
+        </svg>
+        <svg id="icon-bad" class="icon" viewBox="0 0 52 52" aria-hidden="true">
+          <circle class="pulse" cx="26" cy="26" r="23"/>
+<circle class="disc" cx="26" cy="26" r="23"/>
+          <circle class="ring" cx="26" cy="26" r="23"/>
+          <path class="mark" d="M17 17 l18 18 M35 17 l-18 18"/>
+        </svg>
+        <div id="veil-name" class="veil-name"></div>
+        <div id="veil-text" class="veil-text"></div>
+      </div>
+    </div>
+    <p id="sub" class="muted"></p>
+  </section>
+
+  <!-- USERS -->
+  <section id="tab-users" class="tab">
+    <div class="row">
+      <div class="stage glass small">
+        <video id="cam-users" autoplay playsinline muted></video>
+        <div id="shots" class="shots"></div>
+      </div>
+      <div class="col glass pad">
+        <h2>Add a person</h2>
+        <form id="enroll">
+          <input id="name" type="text" maxlength="40" placeholder="Name" autocomplete="off" required>
+          <button id="capture" type="submit">Capture 5 photos</button>
+        </form>
+        <p id="enroll-msg" class="muted">Face the camera in good light, one person only. Turn your head slightly between shots.</p>
+        <h2>Allowed people</h2>
+        <ul id="user-list" class="list"></ul>
+        <button id="rescan" class="ghost">Rescan known/ folder</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOG -->
+  <section id="tab-log" class="tab">
+    <div class="glass pad">
+      <div class="toolbar">
+        <label class="check"><input id="log-all" type="checkbox"> Select all</label>
+        <span class="spacer"></span>
+        <button id="log-del" class="danger" disabled>Delete selected</button>
+        <button id="log-clear" class="danger ghost">Clear all</button>
+      </div>
+      <table>
+        <thead><tr><th class="w"></th><th>Time</th><th>Result</th><th>Person</th><th class="w"></th></tr></thead>
+        <tbody id="log-body"></tbody>
+      </table>
+      <p id="log-empty" class="muted" hidden>No events yet.</p>
+    </div>
+  </section>
+</main>
+
+<!-- STUDENT PORTAL (opens after access is granted) -->
+<div id="portal" class="portal" hidden>
+  <div class="p-orb o1"></div><div class="p-orb o2"></div>
+  <section class="p-hero">
+    <span class="demo-tag">Demo screen</span>
+    <svg class="cap" viewBox="0 0 48 48" aria-hidden="true">
+      <path d="M24 9 3 19l21 10 21-10z"/><path d="M11 24v10c0 3 6 6 13 6s13-3 13-6V24"/><path d="M45 19v13"/>
+    </svg>
+    <h2 class="uni">BRAINWARE UNIVERSITY</h2>
+    <div class="portal-title">Student Portal</div>
+  </section>
+
+  <section class="p-card">
+    <div class="welcome">Welcome, <b id="portal-name"></b></div>
+    <div class="verified">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      Verified by face recognition
+    </div>
+    <div id="portal-date" class="p-date"></div>
+
+    <div class="tiles">
+      <div class="tile">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.2 4-6.5 8-6.5s7 2.3 8 6.5"/></svg>
+        <span>Profile</span>
+      </div>
+      <div class="tile">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+        <span>Timetable</span>
+      </div>
+      <div class="tile">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.4l2.7 2.7 4.9-5.6"/></svg>
+        <span>Attendance</span>
+      </div>
+      <div class="tile">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>
+        <span>Results</span>
+      </div>
+    </div>
+    <button id="signout">Sign out</button>
+  </section>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
